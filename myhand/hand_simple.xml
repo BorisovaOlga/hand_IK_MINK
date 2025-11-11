@@ -1,0 +1,69 @@
+<mujoco model="Hand_assambly">
+  <compiler angle="radian" meshdir="assets"/>
+  <!-- <option apirate="200" iterations="20"/> -->
+
+  <default>
+    <joint damping=".01"/>
+    <position kp="1"/>
+    <geom density="800" contype="0" conaffinity="0" group="2"/> 
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="1 1 1" rgb2="0.8 0.8 0.8" width="265" height="256"/>
+    
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="finger_proximal" file="finger_proximal.STL"/>
+    <mesh name="finger_distal" file="finger_distal.STL"/>
+    <mesh name="thumb_proximal" file="thumb_proximal.STL"/>
+    <mesh name="thumb_medial" file="thumb_medial.STL"/>
+    <mesh name="thumb_distal" file="thumb_distal.STL"/>
+
+    <material name="servo" rgba="0.2 0.2 0.2 1"/>
+    <material name="petg" rgba="0.98 0.85 0.37 1"/>
+    <material name="tpu" rgba="1 1 1 1"/>
+
+  </asset>
+
+  <worldbody>
+    <body name="base">
+      <geom type="mesh" mesh="base_link" material="petg"/>
+      <body name="finger_proximal" pos="-0.03497 0 0.07692">
+        <!-- <inertial pos="1.17e-07 -0.0002664 0.041576" quat="0.999887 -0.0150005 -0.000408067 -0.000243771" mass="0.042867" diaginertia="1.1407e-05 8.23082e-06 7.31728e-06"/> -->
+        <joint name="joint_f_proximal" pos="0 0 0" axis="0 1 0" range="-2 0"/>
+        <geom type="mesh" mesh="finger_proximal" material="petg"/>
+        <body name="finger_distal" pos="0 0 0.060433">
+          <!-- <inertial pos="-0.003218 -0.00011844 0.031642" quat="0.998847 0 -0.0480138 0" mass="0.023403" diaginertia="6.04543e-06 3.8911e-06 3.52067e-06"/> -->
+          <joint name="joint_f_distal" pos="0 0 0" axis="0 1 0" range="-1.57 0"/>
+          <geom type="mesh" mesh="finger_distal" material="tpu"/>
+          <site name="finger" size="0.01" rgba="1 0 0 1" pos="-0.01 0 0.06"/>
+        </body>
+      </body>
+
+      <body name="thumb_proximal" pos="-0.0185 0.00875 -0.0002" quat="-2.59734e-06 -0.707105 0.707108 2.59735e-06">
+        <inertial pos="-0.0053706 0.00090603 0.015526" quat="0.0045503 0.707089 -0.00504306 0.707092" mass="0.037948" diaginertia="9.5425e-06 7.68685e-06 5.22635e-06"/>
+        <joint name="joint_th_proximal" pos="0 0 0" axis="0 0 1" range="-1.57 0"/>
+        <geom type="mesh" mesh="thumb_proximal" material="petg"/>
+        <body name="thumb_medial" pos="-0.01847 0 0.01692" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+          <inertial pos="1.17e-07 0.0013348 0.0418" quat="0.999887 -0.0150005 -0.000408067 -0.000243771" mass="0.042867" diaginertia="1.1407e-05 8.23082e-06 7.31728e-06"/>
+          <joint name="joint_th_medial" pos="0 0 0" axis="0 1 0" range="3.14 4"/>
+          <geom type="mesh" mesh="thumb_medial" material="petg"/>
+          <body name="thumb_distal" pos="0 0 0.060713">
+            <inertial pos="-0.003218 0.0015828 0.031642" quat="0.998847 0 -0.0480138 0" mass="0.023403" diaginertia="6.04543e-06 3.8911e-06 3.52067e-06"/>
+            <joint name="joint_th_distal" pos="0 0 0" axis="0 1 0" range="0 1.15"/>
+            <geom type="mesh" mesh="thumb_distal" material="tpu"/>
+            <site name="thumb" size="0.01" rgba="1 0 0 1" pos="-0.01 0 0.06"/>
+          </body>
+        </body>
+      </body>
+      </body>
+  </worldbody>
+
+  <actuator>
+    <position name="finger_0" joint="joint_f_proximal" ctrlrange="-2 0"/>
+    <position name="finger_1" joint="joint_f_distal" ctrlrange="-1.57 0"/>
+    <position name="thumb_0" joint="joint_th_proximal" ctrlrange="-1.57 0"/>
+    <position name="thumb_1" joint="joint_th_medial" ctrlrange="3.14 4"/>
+    <position name="thumb_2" joint="joint_th_distal" ctrlrange="0 1.15"/>
+  </actuator>
+
+</mujoco>

@@ -1,0 +1,6 @@
+<mujoco>
+  <keyframe>
+    <key name="home" qpos="0.0 0.0 0.0 0.0 0.0"/>
+    <key name="grasp hard" qpos="-0.962 -0.924 -1.57 3.53 0.449"/>
+  </keyframe>
+</mujoco>
